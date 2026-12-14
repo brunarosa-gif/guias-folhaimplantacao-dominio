@@ -129,6 +129,44 @@
     margin-bottom: 8px;
   }
 
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px 0 6px;
+    border-bottom: 2px solid var(--borda);
+  }
+  .subtabs button {
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--cinza);
+    background: none;
+    border: none;
+    border-bottom: 4px solid transparent;
+    margin-bottom: -2px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: color .15s ease, background .15s ease;
+  }
+  .subtabs button:hover, .subtabs button:focus-visible { color: var(--verde); background: #EAEDE8; outline: none; }
+  .subtabs button.ativo { color: var(--verde); border-bottom-color: var(--laranja); }
+  .subpainel { display: none; }
+  .subpainel.ativo { display: block; }
+  .sem-js .subpainel { display: block; }
+
+  .aviso {
+    margin-top: 22px;
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--verde);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 15px;
+    color: #3b3f3c;
+  }
+  .aviso strong { color: var(--verde); }
+
   .secao-titulo {
     display: flex;
     align-items: center;
@@ -229,8 +267,8 @@
   <nav class="menu" aria-label="Módulos">
     <h3>Módulos</h3>
     <a href="#recursos-gerais" data-alvo="recursos-gerais">Recursos Gerais <small>1</small></a>
-    <a href="#folha-de-pagamento" data-alvo="folha-de-pagamento">Folha de Pagamento <small>4</small></a>
-    <a href="#escrita-fiscal" data-alvo="escrita-fiscal">Escrita Fiscal <small>4</small></a>
+    <a href="#folha-de-pagamento" data-alvo="folha-de-pagamento">Folha de Pagamento <small>6</small></a>
+    <a href="#escrita-fiscal" data-alvo="escrita-fiscal">Escrita Fiscal <small>8</small></a>
   </nav>
 
 
@@ -256,7 +294,14 @@
 
     <section class="painel" id="folha-de-pagamento">
       <h2 class="painel-titulo">Folha de Pagamento</h2>
-      <p class="painel-sub">Configuração, cálculos e envios ao eSocial.</p>
+      <p class="painel-sub">Configuração, cálculos, envios ao eSocial e Portal do Empregado.</p>
+
+      <div class="subtabs" role="tablist" aria-label="Folha de Pagamento">
+        <button type="button" role="tab" class="ativo" data-sub="sub-folha-guias">Guias de Folha</button>
+        <button type="button" role="tab" data-sub="sub-portal-empregado">Portal do Empregado</button>
+      </div>
+
+      <div class="subpainel ativo" id="sub-folha-guias">
 
       <div class="secao-titulo">Preparação e configuração</div>
 
@@ -313,11 +358,56 @@
           <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
         </a>
       </article>
+
+      </div>
+
+      <div class="subpainel" id="sub-portal-empregado">
+
+      <div class="aviso"><strong>O que é o Portal do Empregado?</strong> É a solução integrada ao sistema Domínio que facilita o envio e a consulta de documentos dos colaboradores, como holerites, recibos de férias, rescisões, comprovantes de rendimentos e vales. O escritório publica os documentos com poucos cliques, e o colaborador acessa e baixa tudo quando quiser no Super App Domínio Para Você.</div>
+
+      <div class="secao-titulo">Para o escritório</div>
+
+      <article class="card">
+        <div class="num">1</div>
+        <div class="info">
+          <h2>Portal do Empregado e Super App</h2>
+          <div class="sub">Guia do escritório – V.1</div>
+          <p>Mostra como o escritório contrata e habilita o Portal do Empregado, ativa os funcionários e publica os documentos (manual e automático). Inclui ainda um resumo do uso do Super App pelo colaborador.</p>
+          <div class="meta">PDF · 18 páginas · 2,1 MB</div>
+        </div>
+        <a class="btn" href="materiais/14-portal-do-empregado.pdf" download="Portal do Empregado e Super App - Passo a Passo Cliente V.1.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
+        </a>
+      </article>
+
+      <div class="secao-titulo">Para o colaborador</div>
+
+      <article class="card">
+        <div class="num">2</div>
+        <div class="info">
+          <h2>Instalação e utilização do Domínio Para Você</h2>
+          <div class="sub">Guia do colaborador – V.1</div>
+          <p>Guia ilustrado, com poucas palavras, para o colaborador baixar o aplicativo no celular, criar o acesso e consultar holerites, férias e demais documentos. Pode ser enviado direto ao colaborador.</p>
+          <div class="meta">PDF · 10 páginas · 0,6 MB</div>
+        </div>
+        <a class="btn" href="materiais/15-super-app-guia-do-colaborador.pdf" download="Instalacao e utilizacao Dominio Para Voce - Colaborador v.1.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
+        </a>
+      </article>
+
+      </div>
     </section>
 
     <section class="painel" id="escrita-fiscal">
       <h2 class="painel-titulo">Escrita Fiscal</h2>
-      <p class="painel-sub">Guias separados por tributação.</p>
+      <p class="painel-sub">Guias separados por tributação e guia completo do Simples Nacional.</p>
+
+      <div class="subtabs" role="tablist" aria-label="Escrita Fiscal">
+        <button type="button" role="tab" class="ativo" data-sub="sub-tributacao">Guias por tributação</button>
+        <button type="button" role="tab" data-sub="sub-simples-completo">Simples Nacional – Guia completo</button>
+      </div>
+
+      <div class="subpainel ativo" id="sub-tributacao">
 
       <div class="secao-titulo">Simples Nacional</div>
 
@@ -372,6 +462,74 @@
           <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
         </a>
       </article>
+
+      <div class="secao-titulo">Lucro Presumido</div>
+
+      <article class="card">
+        <div class="num">1</div>
+        <div class="info">
+          <h2>Passo a passo – Lucro Presumido</h2>
+          <div class="sub">Escrita Fiscal</div>
+          <p>Orienta a configuração inicial da empresa, o IRPJ e a CSLL, a importação de notas, o DE-PARA de CFOP e CST/CSOSN, o PIS/COFINS, a apuração e a emissão de guias e informativos. Inclui fatura de locação e Reforma Tributária.</p>
+          <div class="meta">PDF · 61 páginas · 7,6 MB</div>
+        </div>
+        <a class="btn" href="materiais/10-lucro-presumido.pdf" download="Passo a passo - Lucro Presumido.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
+        </a>
+      </article>
+
+      <div class="secao-titulo">Lucro Real</div>
+
+      <article class="card">
+        <div class="num">1</div>
+        <div class="info">
+          <h2>Passo a passo – Lucro Real</h2>
+          <div class="sub">Escrita Fiscal – Comércio, Indústria e Serviços</div>
+          <p>Orienta a configuração inicial da empresa, o LALUR, a importação de notas, o DE-PARA de CFOP e CST/CSOSN, o PIS/COFINS não cumulativo, a apuração e a emissão de guias e informativos. Inclui fatura de locação e Reforma Tributária.</p>
+          <div class="meta">PDF · 58 páginas · 7,6 MB</div>
+        </div>
+        <a class="btn" href="materiais/11-lucro-real.pdf" download="Passo a passo - Lucro Real.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
+        </a>
+      </article>
+
+      <div class="secao-titulo">Conversor SPED ECD</div>
+
+      <article class="card">
+        <div class="num">1</div>
+        <div class="info">
+          <h2>Manual Conversor SPED ECD</h2>
+          <div class="sub">Importação de lançamentos contábeis e balanço de abertura</div>
+          <p>Mostra como trocar as contas do SPED Contábil (ECD) de outro sistema pelas contas do Domínio e importar os lançamentos e o balanço de abertura. Inclui checklist, troca de contador, erros comuns e links úteis.</p>
+          <div class="meta">PDF · 22 páginas · 1,7 MB</div>
+        </div>
+        <a class="btn" href="materiais/12-conversor-sped-ecd.pdf" download="Manual Conversor SPED ECD.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
+        </a>
+      </article>
+
+      </div>
+
+      <div class="subpainel" id="sub-simples-completo">
+
+      <div class="aviso"><strong>Este material reúne todos os passo a passo do Simples Nacional em um único arquivo.</strong> Em vez de baixar um guia por atividade, baixe o PDF completo e consulte pelo índice a etapa que precisar.</div>
+
+      <div class="secao-titulo">Simples Nacional</div>
+
+      <article class="card">
+        <div class="num">★</div>
+        <div class="info">
+          <h2>Simples Nacional – Passo a passo completo</h2>
+          <div class="sub">Escrita Fiscal</div>
+          <p>Reúne todos os passo a passo do Simples Nacional: perfis e parâmetros da empresa, receita bruta acumulada (RBT12) e Fator R, importação de notas, conferências, apuração, emissão de guias e informativos.</p>
+          <div class="meta">PDF · 52 páginas · 8,5 MB</div>
+        </div>
+        <a class="btn" href="materiais/13-simples-nacional-completo.pdf" download="Simples Nacional - Passo a passo completo.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Baixar PDF
+        </a>
+      </article>
+
+      </div>
     </section>
 
   </main>
@@ -396,6 +554,16 @@
       paineis.forEach(function (p) { p.classList.toggle('ativo', p.id === id); });
       links.forEach(function (a) { a.classList.toggle('ativo', a.getAttribute('data-alvo') === id); });
     }
+
+    var subBotoes = document.querySelectorAll('.subtabs button');
+    subBotoes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var alvo = b.getAttribute('data-sub');
+        var painel = b.closest('.painel');
+        painel.querySelectorAll('.subtabs button').forEach(function (x) { x.classList.toggle('ativo', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        painel.querySelectorAll('.subpainel').forEach(function (p) { p.classList.toggle('ativo', p.id === alvo); });
+      });
+    });
 
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
